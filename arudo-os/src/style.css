@@ -1,0 +1,41 @@
+:root{--ink:#0d1424;--panel:#1a2233;--line:#303b52;--text:#e9e6df;--amber:#d9a441;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--ink);color:var(--text);font:14px/1.5 Sora,system-ui,sans-serif}
+#desktop{flex:1;position:relative;overflow:hidden;background:radial-gradient(130% 70% at 50% 125%,#d9a44155,#24304a 45%,var(--ink) 70%)}
+.clock{position:absolute;right:6vw;bottom:8vh;text-align:right}
+.clock time{font-size:clamp(64px,13vw,168px);font-weight:200;line-height:1}
+.clock p{margin:0;color:var(--amber)}
+button,input,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:6px;background:transparent;padding:6px 12px}
+button{cursor:pointer}
+button:hover,.on{border-color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
+.primary{background:var(--amber);border-color:var(--amber);color:var(--ink);font-weight:600}
+#taskbar{display:flex;gap:8px;padding:8px;background:var(--panel);border-top:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+.window{position:absolute;width:min(560px,90%);height:min(400px,80%);min-width:280px;min-height:220px;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;resize:both;box-shadow:0 20px 50px #0008}
+.window.max{inset:0!important;width:100%!important;height:100%!important;border-radius:0;resize:none}
+.window header{display:flex;gap:4px;align-items:center;padding:6px 8px 6px 14px;border-bottom:1px solid var(--line);cursor:move;touch-action:none;user-select:none}
+.window header strong{flex:1}
+.window header button{padding:0 10px}
+.content{flex:1;overflow:auto;padding:12px}
+.list{list-style:none;margin:8px 0;padding:0}
+.list li{margin-bottom:4px}
+.notes{display:flex;gap:12px;height:100%}
+.notes aside{width:34%;overflow:auto}
+.notes aside button{width:100%;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.editor{flex:1;display:flex;flex-direction:column;gap:8px}
+.editor textarea{flex:1;resize:none}
+.editor button{align-self:flex-end}
+form{display:flex;gap:8px}
+form input{flex:1;min-width:0}
+.task{display:flex;justify-content:space-between;gap:8px}
+.task input{accent-color:var(--amber);margin-right:8px}
+.done span{text-decoration:line-through;opacity:.55}
+dialog{margin-top:15vh;width:min(440px,92vw);padding:12px;background:var(--panel);color:var(--text);border:1px solid var(--amber);border-radius:10px}
+dialog::backdrop{background:#050914aa}
+dialog input{width:100%}
+dialog ul{list-style:none;padding:0;margin:8px 0 0}
+dialog li button{width:100%;text-align:left;border-color:transparent}
+@media (max-width:640px){.window{inset:0!important;width:100%!important;height:100%!important;min-width:0;border-radius:0;resize:none}.window header button[title=Perbesar]{display:none}}
+select{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+#results{max-height:50vh;overflow:auto}
